@@ -1,10 +1,33 @@
+# 依赖
 node_modules/
+
+# 构建输出
 dist/
-CRUSH.md
+
+# 测试覆盖率
 coverage/
+
+# 系统文件
 .DS_Store
-.idea
+
+# IDE 配置
+.idea/
+.vscode/
+.zed/
+
+# 临时文件
+CRUSH.md
+.crush/
+
+# 日志
+*.log
+npm-debug.log*
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 额外缓存
 .kiro
 .crush
-.vscode
-.zed

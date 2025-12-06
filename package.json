@@ -1,27 +1,52 @@
 {
-    "name": "ts_demo",
+    "name": "kiro-spec-mcp-server",
     "version": "1.0.0",
-    "description": "",
-    "homepage": "https://github.com/Anniext/ts_demo#readme",
+    "description": "Kiro Spec MCP 服务 - 基于 Model Context Protocol 的规范驱动开发工具",
+    "homepage": "https://github.com/Anniext/kiro-spec-mcp-server#readme",
     "bugs": {
-        "url": "https://github.com/Anniext/ts_demo/issues"
+        "url": "https://github.com/Anniext/kiro-spec-mcp-server/issues"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Anniext/ts_demo.git"
+        "url": "git+https://github.com/Anniext/kiro-spec-mcp-server.git"
     },
-    "license": "ISC",
+    "license": "MIT",
     "author": "Anniext(dasaying@gmail.com)",
     "type": "module",
-    "main": "index.js",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "bin": {
+        "kiro-spec-mcp-server": "./dist/index.js"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
     "scripts": {
-        "dev": "nodemon src/index.ts",
-        "build": "tsc --outDir dist && tsc-alias -p tsconfig.json",
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js",
         "test": "jest",
+        "test:watch": "jest --watch",
+        "test:cov": "jest --coverage",
+        "test:property": "jest --testPathPattern=property",
         "lint": "prettier --check . && eslint . --max-warnings 0",
         "lint:fix": "prettier --write . && eslint . --fix",
-        "test:cov": "jest --coverage",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "prepublishOnly": "npm run build"
+    },
+    "keywords": [
+        "mcp",
+        "model-context-protocol",
+        "kiro",
+        "spec",
+        "requirements",
+        "design",
+        "tasks"
+    ],
+    "engines": {
+        "node": ">=18.0.0"
     },
     "devDependencies": {
         "@eslint/css": "^0.13.0",
@@ -31,15 +56,16 @@
         "@types/jest": "^30.0.0",
         "@types/node": "^24.8.1",
         "eslint": "^9.38.0",
+        "fast-check": "^3.23.2",
         "globals": "^16.4.0",
         "jiti": "^2.6.1",
         "ts-jest": "^29.4.5",
+        "tsx": "^4.21.0",
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.46.1"
     },
     "dependencies": {
-        "audit": "^0.0.6",
-        "prettier": "^3.6.2",
-        "typos": "^1.0.1"
+        "@modelcontextprotocol/sdk": "^1.24.3",
+        "prettier": "^3.6.2"
     }
 }
